@@ -1,0 +1,29 @@
+Species,Sex,Min Size Limit (cm),Max Size Limit (cm),Bag Limit,Bag Limit Unit,Group,Group Limit,Group Limit Unit,Must Release If Eggs,Notes
+Abalone,,11.7,,2,count,,,count,FALSE,
+Balmain Bug,,10,,20,count,,,count,TRUE,
+Beach Worms,,,,20,count,,,count,FALSE,Whole or part counts
+All other worms,,,,100,count,Worms,100,count,FALSE,
+Cockles,,,,20,count,Cockles Mussels Pipi,50,count,FALSE,
+Mussels,,,,,count,Cockles Mussels Pipi,50,count,FALSE,No individual limit – group limit applies
+Pipi,,,,,count,Cockles Mussels Pipi,50,count,FALSE,No individual limit – group limit applies
+Crab (Blue Swimmer),,6.5,,10,count,Crabs,20,count,TRUE,
+Mud Crab,,8.5,,5,count,Crabs,20,count,TRUE,
+Crab (Spanner),,9.3,,10,count,Crabs,20,count,TRUE,
+Crab (Soldier),,,,100,count,,,count,TRUE,
+All other crabs,,,,10,count,,,count,TRUE,
+Cunjevoi,,,,20,count,,,count,FALSE,
+Lobster (Eastern Rock),,10.4,18,,count,Lobsters,3,count,TRUE,No individual limit – group limit applies
+Lobster (Southern Rock),Male,11,,,count,Lobsters,3,count,TRUE,No individual limit – group limit applies
+Lobster (Southern Rock),Female,10.5,,,count,Lobsters,3,count,FALSE,No individual limit – group limit applies
+Tropical Rock Lobster,,,,2,count,Lobsters,3,count,TRUE,No individual limit – group limit applies
+Slipper Lobster,,,,2,count,,,count,TRUE,
+Octopus,,,,10,count,,,count,FALSE,
+Oysters,,,,50,count,,,count,FALSE,
+Prawns,,,,10,litres,,,litres,FALSE,
+Saltwater Nippers,,,,100,count,,,count,FALSE,
+Scallops,,,,50,count,,,count,FALSE,
+Sea Urchins,,,,10,count,,,count,FALSE,
+Squid,,,,,count,Cephalopods,20,count,FALSE,No individual limit – group limit applies
+Cuttlefish,,,,,count,Cephalopods,20,count,FALSE,No individual limit – group limit applies
+Turban Snails,,7.5,,20,count,Molluscs,20,count,FALSE,
+All other Molluscs,,,,,count,Molluscs,20,count,FALSE,No individual limit – group limit applies

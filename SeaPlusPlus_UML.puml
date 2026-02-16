@@ -1,0 +1,581 @@
+@startuml
+@startuml
+
+
+
+
+
+/' Objects '/
+
+class Angler {
+	+Angler(const std::string& name)
+	+{static} loadFromFile(const std::string& filename) : Angler*
+	-bag : Bag
+	+getBag() : Bag& {query}
+	+saveToFile(const std::string& filename) : bool {query}
+	+getName() : std::string {query}
+	-name : std::string
+	+addCatch(SeaCreature* creature) : void
+}
+
+
+
+
+
+/' Inheritance relationships '/
+
+
+
+
+/' Aggregation relationships '/
+
+
+
+
+
+/' Nested objects '/
+
+
+
+@enduml
+
+@startuml
+
+
+
+
+
+/' Objects '/
+
+class App {
+	+run() : void
+}
+
+
+
+
+
+/' Inheritance relationships '/
+
+
+
+
+/' Aggregation relationships '/
+
+
+
+
+
+/' Nested objects '/
+
+
+
+@enduml
+
+@startuml
+
+
+
+
+
+/' Objects '/
+
+class Bag {
+	-contents : std::vector<SeaCreature*>
+	+getContents() : std::vector<SeaCreature*>& {query}
+	+add(SeaCreature* creature) : void
+}
+
+
+
+
+
+/' Inheritance relationships '/
+
+
+
+
+/' Aggregation relationships '/
+
+
+
+
+
+/' Nested objects '/
+
+
+
+@enduml
+
+@startuml
+
+
+
+
+
+/' Objects '/
+
+class BagChecker {
+	+validateBag(const Angler& angler, const SpeciesDatabase& db) : bool
+	+getReason() : std::string {query}
+	-reason : std::string
+}
+
+
+
+
+
+/' Inheritance relationships '/
+
+
+
+
+/' Aggregation relationships '/
+
+
+
+
+
+/' Nested objects '/
+
+
+
+@enduml
+
+@startuml
+
+
+
+
+
+/' Objects '/
+
+class InvertebrateChecker {
+	+validate(SeaCreature* creature) : bool
+	+getReason() : std::string {query}
+	-reason : std::string
+}
+
+
+
+
+
+/' Inheritance relationships '/
+
+
+
+
+/' Aggregation relationships '/
+
+
+
+
+
+/' Nested objects '/
+
+
+
+@enduml
+
+@startuml
+
+
+
+
+
+/' Objects '/
+
+class InvertebrateCreature {
+	+InvertebrateCreature(const std::string& speciesName, float size, bool carryingEggs, const std::string& type)
+	+getInvertebrateType() : std::string {query}
+	+getType() : std::string {query}
+	-type : std::string
+}
+
+
+
+
+
+/' Inheritance relationships '/
+
+
+
+
+/' Aggregation relationships '/
+
+
+
+
+
+/' Nested objects '/
+
+
+
+@enduml
+
+@startuml
+
+
+
+
+
+/' Objects '/
+
+class InvertebrateCSVInfoSupplier {
+	+InvertebrateCSVInfoSupplier(const std::string& file)
+	-filename : std::string
+	+loadCreatures() : std::vector<SeaCreature*>
+}
+
+
+
+
+
+/' Inheritance relationships '/
+
+
+
+
+/' Aggregation relationships '/
+
+
+
+
+
+/' Nested objects '/
+
+
+
+@enduml
+
+@startuml
+
+
+
+
+
+/' Objects '/
+
+abstract class SeaChecker {
+	+~SeaChecker()
+	+{abstract} validate(SeaCreature* creature) : bool
+	+{abstract} getReason() : std::string {query}
+}
+
+
+
+
+
+/' Inheritance relationships '/
+
+
+
+
+/' Aggregation relationships '/
+
+
+
+
+
+/' Nested objects '/
+
+
+
+@enduml
+
+@startuml
+
+
+
+
+
+/' Objects '/
+
+abstract class SeaCreature {
+	+SeaCreature(const std::string& speciesName, float size, bool carryingEggs)
+	+~SeaCreature()
+	#carryingEggs : bool
+	+isCarryingEggs() : bool {query}
+	+getSize() : float {query}
+	#size : float
+	+getSpeciesName() : std::string {query}
+	+{abstract} getType() : std::string {query}
+	#speciesName : std::string
+}
+
+
+
+
+
+/' Inheritance relationships '/
+
+
+
+
+/' Aggregation relationships '/
+
+
+
+
+
+/' Nested objects '/
+
+
+
+@enduml
+
+@startuml
+
+
+
+
+
+/' Objects '/
+
+class SeaPlusPlusEngine {
+	+validateCreature(SeaCreature* creature) : std::string
+}
+
+
+
+
+
+/' Inheritance relationships '/
+
+
+
+
+/' Aggregation relationships '/
+
+
+
+
+
+/' Nested objects '/
+
+
+
+@enduml
+
+@startuml
+
+
+
+
+
+/' Objects '/
+
+abstract class SeaPlusPlusInfoSupplier {
+	+~SeaPlusPlusInfoSupplier()
+	+{abstract} loadCreatures() : std::vector<SeaCreature*>
+}
+
+
+
+
+
+/' Inheritance relationships '/
+
+
+
+
+/' Aggregation relationships '/
+
+
+
+
+
+/' Nested objects '/
+
+
+
+@enduml
+
+@startuml
+
+
+
+
+
+/' Objects '/
+
+class SpeciesDatabase {
+	+findExactSpecies(const std::string& name) : SpeciesInfo* {query}
+	+findSimilarSpecies(const std::string& input) : std::vector<SpeciesInfo> {query}
+	-speciesList : std::vector<SpeciesInfo>
+	+getAllSpecies() : std::vector<SpeciesInfo>& {query}
+	+loadFromCSVs(const std::string& vertebrateFile, const std::string& invertebrateFile) : void
+}
+
+
+
+
+
+/' Inheritance relationships '/
+
+
+
+
+/' Aggregation relationships '/
+
+
+
+
+
+/' Nested objects '/
+
+
+
+@enduml
+
+@startuml
+
+
+
+
+
+/' Objects '/
+
+class SpeciesInfo {
+	+isVertebrate : bool
+	+mustReleaseIfEggs : bool
+	+maxSizeLimit : float
+	+minSizeLimit : float
+	+bagLimit : int
+	+groupLimit : int
+	+bagUnit : std::string
+	+group : std::string
+	+groupUnit : std::string
+	+name : std::string
+	+notes : std::string
+	+type : std::string
+}
+
+
+
+
+
+/' Inheritance relationships '/
+
+
+
+
+/' Aggregation relationships '/
+
+
+
+
+
+/' Nested objects '/
+
+
+
+@enduml
+
+@startuml
+
+
+
+
+
+/' Objects '/
+
+class VertebrateChecker {
+	+validate(SeaCreature* creature) : bool
+	+getReason() : std::string {query}
+	-reason : std::string
+}
+
+
+
+
+
+/' Inheritance relationships '/
+
+
+
+
+/' Aggregation relationships '/
+
+
+
+
+
+/' Nested objects '/
+
+
+
+@enduml
+
+@startuml
+
+
+
+
+
+/' Objects '/
+
+class VertebrateCreature {
+	+VertebrateCreature(const std::string& speciesName, float size, bool carryingEggs, const std::string& type)
+	+getType() : std::string {query}
+	+getVertebrateType() : std::string {query}
+	-type : std::string
+}
+
+
+
+
+
+/' Inheritance relationships '/
+
+
+
+
+/' Aggregation relationships '/
+
+
+
+
+
+/' Nested objects '/
+
+
+
+@enduml
+
+@startuml
+
+
+
+
+
+/' Objects '/
+
+class VertebrateCSVInfoSupplier {
+	+VertebrateCSVInfoSupplier(const std::string& file)
+	-filename : std::string
+	+loadCreatures() : std::vector<SeaCreature*>
+}
+
+
+
+
+
+/' Inheritance relationships '/
+
+
+
+
+/' Aggregation relationships '/
+
+
+
+
+
+/' Nested objects '/
+
+
+
+@enduml
+
+@enduml
